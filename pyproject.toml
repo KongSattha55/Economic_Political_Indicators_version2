@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoint = "demo/predict_api.py"

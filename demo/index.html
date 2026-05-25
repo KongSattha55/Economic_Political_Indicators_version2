@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indicators · Economic & Political</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="bg-grain"></div>
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">◆</div>
+            <div class="brand-text">
+                <div class="brand-title">Indicators</div>
+                <div class="brand-sub">Economic &amp; Political</div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-item is-active" data-view="rankings">
+                <span class="nav-icon">⌗</span>
+                <span>Global Rankings</span>
+            </button>
+            <button class="nav-item" data-view="country">
+                <span class="nav-icon">◷</span>
+                <span>Country Deep-Dive</span>
+            </button>
+            <a class="nav-item" href="predict.html">
+                <span class="nav-icon">◆</span>
+                <span>GDP Predictor</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="stat"><span class="stat-label">Rows</span><span id="stat-rows" class="stat-value">—</span></div>
+            <div class="stat"><span class="stat-label">Countries</span><span id="stat-countries" class="stat-value">—</span></div>
+            <div class="stat"><span class="stat-label">Years</span><span id="stat-years" class="stat-value">—</span></div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <!-- Loading overlay -->
+        <div id="loader" class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-text">Loading dataset…</div>
+        </div>
+
+        <!-- ── View: Global Rankings ─────────────────────────────────── -->
+        <section id="view-rankings" class="view is-active">
+            <header class="page-head">
+                <div class="eyebrow">Section 01</div>
+                <h1>Global Rankings</h1>
+                <p class="lede">See where a country stands across every indicator.</p>
+            </header>
+
+            <div class="controls">
+                <div class="control control--wide">
+                    <label>Country</label>
+                    <div class="select-wrap">
+                        <input id="rank-country-search" type="text" placeholder="Search country…" autocomplete="off" />
+                        <span class="select-caret">▾</span>
+                        <div id="rank-country-list" class="suggest"></div>
+                    </div>
+                </div>
+                <div class="control control--meta">
+                    <label>Snapshot year</label>
+                    <div id="rank-year" class="control-meta">—</div>
+                </div>
+            </div>
+
+            <div class="card chart-card">
+                <div class="card-head">
+                    <h3>Rank Position by Indicator</h3>
+                    <p>Shorter bar = better rank (1 = top). Each metric uses its most recent year.</p>
+                </div>
+                <canvas id="rank-chart"></canvas>
+            </div>
+
+            <div class="card table-card">
+                <div class="card-head">
+                    <h3>Ranking Details</h3>
+                </div>
+                <div id="rank-table" class="rank-table"></div>
+            </div>
+        </section>
+
+        <!-- ── View: Country Deep-Dive ───────────────────────────────── -->
+        <section id="view-country" class="view">
+            <header class="page-head">
+                <div class="eyebrow">Section 02</div>
+                <h1>Country Deep-Dive</h1>
+                <p class="lede">Snapshot and historical trajectory since 1996.</p>
+            </header>
+
+            <div class="controls">
+                <div class="control control--wide">
+                    <label>Country</label>
+                    <div class="select-wrap">
+                        <input id="country-search" type="text" placeholder="Search country…" autocomplete="off" />
+                        <span class="select-caret">▾</span>
+                        <div id="country-list" class="suggest"></div>
+                    </div>
+                </div>
+                <div class="control control--meta">
+                    <label>Snapshot year</label>
+                    <div id="snap-year" class="control-meta">—</div>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric-card" data-metric="gdp">
+                    <div class="metric-label">GDP (USD bn)</div>
+                    <div class="metric-value" id="m-gdp">—</div>
+                    <div class="metric-foot" id="m-gdp-foot"></div>
+                </div>
+                <div class="metric-card" data-metric="status">
+                    <div class="metric-label">Democracy Status</div>
+                    <div class="metric-value" id="m-status">—</div>
+                    <div class="metric-foot" id="m-status-foot"></div>
+                </div>
+                <div class="metric-card" data-metric="govt">
+                    <div class="metric-label">Govt Effectiveness</div>
+                    <div class="metric-value" id="m-govt">—</div>
+                    <div class="metric-foot" id="m-govt-foot"></div>
+                </div>
+            </div>
+
+            <div class="card chart-card">
+                <div class="card-head">
+                    <h3>Economic Growth</h3>
+                    <p>GDP and growth rate over time</p>
+                </div>
+                <canvas id="econ-chart"></canvas>
+            </div>
+
+            <div class="card chart-card">
+                <div class="card-head">
+                    <h3>Political Evolution</h3>
+                    <p>Democracy and governance scores</p>
+                </div>
+                <canvas id="pol-chart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

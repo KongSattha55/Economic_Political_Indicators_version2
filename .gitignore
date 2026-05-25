@@ -1,0 +1,27 @@
+# Data (excluded — too large or sensitive)
+data/raw/
+data/processed/
+data/interim/
+
+# Large model artifact (105 MB — hosted on Vercel Blob, set MODEL_BLOB_URL env var)
+models/rf_gdp_model.joblib
+# Small artifacts (feature_columns, feature_medians, continents, metrics, top_importances) are committed
+
+# MLflow
+mlruns/
+
+# Secrets
+.env
+
+# Claude
+CLAUDE.local.md
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# macOS
+.DS_Store
